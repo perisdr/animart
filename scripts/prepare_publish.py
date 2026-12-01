@@ -22,7 +22,8 @@ def main():
         if record["artwork"].get("preview"):
             paths.add(record["artwork"]["preview"])
         paths.update(image["path"] for image in record.get("webImage", {}).values())
-        paths.update(download["path"] for download in record["downloads"])
+        paths.update(download["path"] for download in record["downloads"]
+                     if not download["path"].startswith("https://"))
     # Validate all sources before changing the upload folder.
     for relative in paths:
         source = (ROOT / relative).resolve()
@@ -33,6 +34,8 @@ def main():
     for relative in sorted(paths):
         target = DESTINATION / relative
         target.parent.mkdir(parents=True, exist_ok=True)
+        if target.is_file() and target.read_bytes() == (ROOT / relative).read_bytes():
+            continue
         shutil.copy2(ROOT / relative, target)
         if target.read_bytes() != (ROOT / relative).read_bytes():
             raise RuntimeError(f"Publish copy differs: {relative}")

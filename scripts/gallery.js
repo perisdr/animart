@@ -242,7 +242,7 @@ pageSize.addEventListener('change', () => {
   scrollToGalleryStart();
 });
 
-const path = p => esc(encodeURI(p));
+const path = p => esc(/^https:\/\//.test(p) ? p : encodeURI(p));
 const detail = r => `#piece=${encodeURIComponent(r.id)}`;
 const defaultDownload = r => r.downloads.find(d => d.label === 'Optimized WebP 1080p') || r.downloads[0];
 function downloadButton(r) {
@@ -518,7 +518,7 @@ function syncDetail() {
   crossoverDialog.querySelector('.download-picker').addEventListener('click', event => {
     const link = event.target.closest('a.download-file');
     if (!link) return;
-    const file = r.downloads.find(item => encodeURI(item.path) === link.getAttribute('href'));
+    const file = r.downloads.find(item => (/^https:\/\//.test(item.path) ? item.path : encodeURI(item.path)) === link.getAttribute('href'));
     if (!file) return;
     captureGalleryEvent('crossover_download_requested', {
       crossover_id: r.id,
