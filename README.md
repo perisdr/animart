@@ -6,8 +6,8 @@ AI-generated anime crossovers inspired by well-known artworks, made as TV wallpa
 
 **Beta: v0.1.0-beta.1** — functional first version, ready for UI/UX review.
 
-The gallery uses the approved Crossover Edition design: Fraunces and Source Sans 3,
-ink-blue framing, a warm paper gallery, and vermilion actions. Locally stored
+The gallery uses the Cel Archive design, with Fraunces and Source Sans 3,
+lavender surfaces, plum text, and navy and vermilion paired titles. Locally stored
 Bootstrap 5.3.8 CSS, custom CSS, and plain JavaScript provide the interface. Desktop
 offers Grid, Slider, and List; mobile uses one image-first feed. Artwork details
 include comparisons, generation prompts, direct downloads, and shareable links.
@@ -27,11 +27,10 @@ Optimized PNG, Optimized WebP, and Uncompressed PNG at both 1080p and 2160p.
 - `data/wallpapers.json`: catalogue and per-image source metadata.
 - `data/prompts.json`: original prompt text keyed by catalogue ID, with provenance notes.
 - `fonts/`: local Fraunces and Source Sans 3 variable fonts and SIL OFL licences.
-- `DESIGN.md`: approved visual system; `.impeccable/design.json` carries extensions.
 - `previews/`: generated WebP thumbnails, committed for static hosting.
 - `vendor/`: precompiled Bootstrap CSS and its MIT licence; no CDN required.
 - `scripts/thumbnails.py`: local Tinify thumbnail generation; never runs in the visitor's browser.
-- `docs/design.md`: approved design decisions and framework choices.
+- [docs/design.md](docs/design.md) records the current design system and its history.
 - `docs/publishing.md`: GitHub Pages hosting plan.
 
 ## Local preview

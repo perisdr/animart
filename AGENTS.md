@@ -11,8 +11,9 @@ Use “AI Crossovers” (singular “AI Crossover”) for generated images in al
 - `index.html`: opening, collection, story, footer and native detail dialog.
 - `scripts/gallery.js`: filters, desktop views, mobile feed, comparison, prompts,
   downloads and `#piece=...` deep links. Preserve browser URL sharing.
-- `styles/site.css` and `DESIGN.md`: approved Crossover Edition identity. Preserve
-  Fraunces / Source Sans 3, paper / ink / vermilion palette and image proportions.
+- Follow the project-owned [Cel Archive design system](docs/design.md) for visual
+  and interaction decisions. When an approved design change lands, update that
+  guide alongside the implementation in `styles/site.css` or `scripts/gallery.js`.
 - `data/wallpapers.json`: source of truth for catalogue entries and statistics.
 - `data/prompts.json`: archived prompts keyed by stable catalogue IDs; do not rewrite.
 - `Assets/`, `previews/`, `fonts/`, `vendor/`: committed local assets.
