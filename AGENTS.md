@@ -8,6 +8,7 @@ Use “AI Crossovers” (singular “AI Crossover”) for generated images in al
 ## Implementation
 
 - Static HTML, local Bootstrap CSS, custom CSS and vanilla JavaScript; no build step.
+- For the planned re-platforming, use the [static-websites skill](.agents/skills/static-websites/SKILL.md) as the target stack guide and preserve the Animart requirements in this file.
 - `index.html`: opening, collection, story, footer and native detail dialog.
 - `scripts/gallery.js`: filters, desktop views, mobile feed, comparison, prompts,
   downloads and `#piece=...` deep links. Preserve browser URL sharing.
