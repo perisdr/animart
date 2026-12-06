@@ -19,7 +19,7 @@ colors:
 typography:
   display:
     fontFamily: "Fraunces, serif"
-    fontSize: "clamp(40px, 4.4vw, 68px)"
+    fontSize: "clamp(40px, 3.6vw, 60px)"
     fontWeight: 650
     lineHeight: 1.02
     letterSpacing: "-.035em"
@@ -135,11 +135,11 @@ Self-host Fraunces for the opening invitation, AI Crossover titles, and collecti
 
 ## Layout
 
-Use fluid containers with Bootstrap gutters: 24px horizontal page padding on smaller desktop sizes and 48px at larger sizes; the phone collection uses 16px padding and extends its image feed to the viewport edges. Desktop grid gutters are 24px horizontally and 28px vertically. The gallery currently shows two columns, including at wide desktop sizes.
+Use the project breakpoints sm 576px, md 768px, lg 992px, and xl 1200px (defined in `src/input.css`). Use fluid containers with 24px horizontal page padding on smaller desktop sizes and 48px at larger sizes; the phone collection uses 16px padding and extends its image feed to the viewport edges. Desktop grid gutters are 24px horizontally and 28px vertically. The gallery currently shows two columns, including at wide desktop sizes.
 
 Above 991px, place the introduction beside the featured image in a narrow/wide split. At 991px and below, move it above the image; at 767px and below, stack the introduction text. Keep gallery titles above images and bylines below them. Bylines wrap naturally rather than squeezing or clipping creator names.
 
-Desktop visitors can choose Grid, Slider, or List. At 767px and below, use a single-column phone feed for Grid and List and hide the view switch; explicit Slider URLs retain the responsive slider. Filters open through a compact disclosure at every size. List keeps both creator credits in its image column. When the preview is wider than 520px, place manga left and original artist right beneath it; otherwise place manga above-left and original artist below-left. Neither credit belongs in the description column. Slider places both credits below its large preview.
+Desktop visitors can choose Grid, Slider, or List. Below 768px the collection count and filter trigger share their own row beneath the heading. At 767px and below, use a single-column phone feed for Grid and List and hide the view switch; explicit Slider URLs retain the responsive slider. Filters open through a compact disclosure at every size. List keeps both creator credits in its image column. When the preview is wider than 520px, place manga left and original artist right beneath it; otherwise place manga above-left and original artist below-left. Neither credit belongs in the description column. Slider places both credits below its large preview.
 
 Desktop details use a centered native dialog up to 1120px wide, with 32px side padding and a viewport-height limit. Phone details fill the screen and use 16px side padding. The close toolbar stays at the top while dialog content scrolls. Download panels are positioned relative to the viewport, open above or below their trigger as space allows, and scroll internally when needed.
 
@@ -165,7 +165,7 @@ Use shared title markup for the gallery and dialog. Gallery titles are links wit
 
 ### Gallery controls and search
 
-Use bordered rectangular view buttons, with plum fill and lavender text for the selected state. Filters use a compact disclosure with an inline SVG icon; the phone trigger is a 44px square. Search and selects have at least 48px height, pale fills, and fine rule-colored borders. Preserve visible focus, the input caret color, and the selected-state semantics. Header navigation uses Source Sans 3 at weight 650, with hover underlining.
+Use bordered rectangular view buttons, with plum fill and lavender text for the selected state. Filters use a compact disclosure with the Lucide funnel icon; the phone trigger is a 44px square. Search and selects have at least 48px height, pale fills, and fine rule-colored borders. Preserve visible focus, the input caret color, and the selected-state semantics. Header navigation uses Source Sans 3 at weight 650, with hover underlining.
 
 ### Gallery pagination and incremental loading
 
@@ -181,7 +181,7 @@ Keep view, filters, and navigation state in the query string. Use view=grid, vie
 
 ### Downloads
 
-Use the native disclosure with a 44px square SVG download trigger aligned right. Its open state uses navy fill and warm cream text. The warm floating panel has a defined border, no shadow, and two resolution groups separated by a fine warm rule. Rows have at least 44px height, paired file labels and sizes, and peach hover/focus feedback. Offer Optimized PNG, Optimized WebP, and Uncompressed PNG at both 1080p and 2160p. Default to Optimized 1080p WebP.
+Use the native disclosure with a 44px square trigger showing the Lucide download icon, aligned right. Its open state uses navy fill and warm cream text. The warm floating panel has a defined border, no shadow, and two resolution groups separated by a fine warm rule. Rows have at least 44px height, paired file labels and sizes, and peach hover/focus feedback. Offer Optimized PNG, Optimized WebP, and Uncompressed PNG at both 1080p and 2160p. Default to Optimized 1080p WebP.
 
 ### Detail dialog and comparison
 
@@ -196,6 +196,16 @@ Use a softly tinted prompt section with a faded three-line preview, an underline
 ### Focus and interaction
 
 Use the existing violet focus outline (3px with 5px offset) for general controls, with component-specific offsets where implemented. Inputs use a tighter 2px focus outline. Preserve keyboard operation, focus return from the dialog, Escape handling, and visible selected states.
+
+### Icons
+
+Interface icons come from the local Lucide sprite (`public/assets/icons/lucide.svg`), drawn at 1em–20px with a 2px stroke in the current text color. Use one icon per action across pages: funnel for filters, layout-grid, gallery-horizontal and list for the views, arrow-left and arrow-right for Previous, Next and View details, chevron-right for disclosures such as More filters, arrow-up for Go to top, arrow-up-right for external links, download, copy, chevrons-left-right for the comparison handle, rotate-cw for Try again, and x for Close. Icon-only controls carry an accessible name. Add new symbols in `scripts/sync_vendor.mjs`.
+
+## Implementation
+
+Tailwind CSS 4 and daisyUI 5 compile `src/input.css` to `public/assets/css/styles.css`. The `cel-archive` daisyUI theme maps the palette above, and project utilities (`btn-archive`, `field-archive`, `crossover-title`, `title-link`) keep the square controls and paired titles consistent. Layout and spacing use Tailwind classes in the HTML; component-specific CSS stays in `src/input.css`.
+
+Alpine.js 3 owns interactive state: `gallery` (filters, views, pagination, Slider, URL history), `crossoverDetail` (native dialog, `#piece=` links, comparison and wipe), `downloadPicker`, and `promptDisclosure`. Vanilla scripts load the catalogue and prompts and hold the pure gallery rules shared with the Node tests. Fonts in `public/assets/fonts/` keep their SIL Open Font License files.
 
 ## Do's and Don'ts
 
@@ -218,8 +228,8 @@ The Crossover Edition was approved on 2 November 2026 after the initial museum-c
 
 ### Crossover Edition implementation notes
 
-Use locally stored Bootstrap 5.3.8 CSS, custom CSS, plain JavaScript, native dialog/details, and no build step. `styles/site.css` owns presentation; `scripts/gallery.js` owns gallery, filters, links, detail interactions, and sharing. `fonts/` contains the locally hosted variable fonts and their SIL Open Font License files.
+The Crossover Edition and the first Cel Archive release used locally stored Bootstrap 5.3.8 CSS, custom CSS and plain JavaScript with no build step. In December 2026 the site moved to Tailwind CSS 4, daisyUI 5, Alpine.js 3 and Lucide icons, keeping the Cel Archive design, URLs and behavior. That move also reduced the wide-screen opening display size so the invitation keeps its three-line shape.
 
 `data/wallpapers.json` remains the catalogue. `data/prompts.json` maps catalogue IDs to the verbatim prompts in `docs/anime_art_crossover_prompts.md`. Prompt 8 is labelled as the original generation prompt for the corrected Tanjiro wave image; the correction prompt is absent. Prompt 13 is an unused rewrite and is not presented as having generated a shipped image.
 
-The original personal story and source credits are preserved. `mockups/crossover-edition/` remains the design preview, not the production dependency. Publication is a separate step; design approval is not a deployment claim.
+The original personal story and source credits are preserved. The historical mockups were removed from the repository during the move and remain in git history. Publication is a separate step; design approval is not a deployment claim.

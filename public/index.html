@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en" data-theme="cel-archive">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animart — Anime, in a different frame</title>
+<meta name="description" content="Anime meets art: a personal collection of AI Crossovers for TV wallpapers, with original artwork comparisons and generation prompts.">
+<meta name="theme-color" content="#29163b">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="assets/vendor/cookieconsent-3.2.1/cookieconsent.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script src="assets/vendor/cookieconsent-3.2.1/cookieconsent.umd.js"></script>
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="Eh Rh Ph Oh Dh qh init yd bd dd fd Sd wc md xd ad Ed Ad Rd Pd Od Fd capture getExtension gr pd gd calculateEventProperties Dd register register_once register_for_session unregister unregister_for_session zd hd jd getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys onActiveMatchingSurveysChanged renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync Hd identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetGroupPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset Ud shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty qd Td createPersonProfile setInternalOrTestUser Bd Uh zh opt_in_capturing opt_out_capturing Hh has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing $d debug kc Ds getPageViewId captureTraceFeedback captureTraceMetric rd".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+</script>
+<script src="assets/js/catalogue.js"></script>
+<script defer src="assets/js/gallery-state.js"></script>
+<script defer src="assets/js/site.js"></script>
+<script defer src="assets/js/gallery.js"></script>
+<script defer src="assets/js/crossover-detail.js"></script>
+<script defer src="assets/js/cookieconsent-config.js"></script>
+<script defer src="assets/vendor/alpinejs-3.17.6/alpine.min.js"></script>
+</head>
+<body class="min-h-screen bg-paper text-ink">
+<a class="skip-link" href="#collection">Skip to collection</a>
+
+<header class="flex items-center justify-between gap-4 border-b border-rule px-6 py-3 lg:px-12">
+  <a class="block shrink-0" href="#" aria-label="Animart home"><img class="h-auto w-24 sm:w-[126px]" src="assets/images/branding/animart-on-light-v1.png" width="1536" height="1024" alt="Animart"></a>
+  <nav class="flex gap-4 text-sm font-[650] sm:gap-6 sm:text-base" aria-label="Main navigation">
+    <a class="py-2.5 no-underline hover:underline" href="#collection">Collection</a>
+    <a class="py-2.5 no-underline hover:underline" href="story.html">The story</a>
+  </nav>
+</header>
+
+<main>
+  <section class="grid items-center gap-4 px-6 pt-5 lg:grid-cols-[minmax(230px,.9fr)_minmax(0,3fr)] lg:gap-[clamp(24px,3vw,48px)] lg:px-12" aria-labelledby="archive-title">
+    <div class="md:grid md:grid-cols-2 md:items-end md:gap-6 lg:block">
+      <div>
+        <p class="mb-2 text-[13px] font-[650] text-muted lg:mb-[18px]">The Crossover you didn't know you needed</p>
+        <h1 id="archive-title" class="font-display text-[38px] leading-[1.02] font-[650] tracking-[-.035em] md:text-[42px] lg:text-[clamp(40px,3.6vw,60px)]">Anime, in a<br><em class="text-brand">different frame.</em></h1>
+      </div>
+      <p class="mt-2.5 max-w-[34ch] font-display text-[17px] leading-[1.4] md:m-0 md:max-w-[27ch] md:border-t md:border-rule md:pt-4 md:text-[clamp(18px,1.6vw,24px)] lg:mt-[26px]">Characters I love. Paintings I’m learning to appreciate.</p>
+    </div>
+    <div x-data>
+      <template x-if="$store.catalogue.featured">
+        <div x-data="{record: $store.catalogue.featured}">
+          <h2 class="mb-2.5 font-display text-[22px] leading-[1.35] font-[550] tracking-[-.02em] md:text-title"><a class="crossover-title title-link" :href="$crossover.href(record)" x-crossover-title="record"></a></h2>
+          <a class="preview-link relative block" :href="$crossover.href(record)"><img class="block aspect-video w-full object-contain" x-crossover-image.priority="record"><span class="explore-tab" aria-hidden="true">Explore</span></a>
+          <div class="flex flex-wrap gap-x-4 text-credit text-muted">
+            <p class="mt-2 flex-[1_1_180px]" x-text="$crossover.mangaCredit(record)"></p>
+            <p class="mt-2 flex-[1_1_180px] text-right" x-text="$crossover.artistCredit(record)"></p>
+          </div>
+        </div>
+      </template>
+    </div>
+  </section>
+
+  <section id="collection" class="px-4 pt-7 pb-10 md:px-6 md:pb-16 lg:px-12" x-data="gallery" x-effect="document.title = documentTitle">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-2.5 md:mb-5 md:gap-3">
+      <h2 id="collection-title" x-ref="heading" tabindex="-1" class="scroll-mt-5 font-display text-[clamp(30px,3vw,40px)] leading-none font-semibold tracking-[-.035em]">The collection<span class="text-brand">.</span></h2>
+      <div class="flex basis-full flex-wrap items-center justify-between gap-3 md:basis-auto">
+        <p id="count" role="status" class="text-sm text-muted tabular-nums" x-text="countText">Loading the collection…</p>
+        <button type="button" class="btn btn-archive" x-show="hasFilters" x-cloak @click="clearFilters()">Clear filters</button>
+        <button type="button" class="btn btn-archive btn-toggle size-11 shrink-0 gap-2 p-2.5 md:w-auto md:px-3.5" :aria-expanded="filtersOpen" aria-controls="filter-panel" aria-label="Search and filter the collection" @click="filtersOpen = !filtersOpen">
+          <svg class="size-5" aria-hidden="true"><use href="assets/icons/lucide.svg#funnel"/></svg><span class="hidden text-sm md:inline">Filters</span>
+        </button>
+        <div class="join hidden md:inline-flex" role="group" aria-label="Gallery view">
+          <button type="button" class="btn btn-archive join-item gap-2 px-3.5" :aria-pressed="view === 'grid'" @click="setView('grid')"><svg class="size-4" aria-hidden="true"><use href="assets/icons/lucide.svg#layout-grid"/></svg>Grid</button>
+          <button type="button" class="btn btn-archive join-item gap-2 px-3.5" :aria-pressed="view === 'slider'" @click="setView('slider')"><svg class="size-4" aria-hidden="true"><use href="assets/icons/lucide.svg#gallery-horizontal"/></svg>Slider</button>
+          <button type="button" class="btn btn-archive join-item gap-2 px-3.5" :aria-pressed="view === 'list'" @click="setView('list')"><svg class="size-4" aria-hidden="true"><use href="assets/icons/lucide.svg#list"/></svg>List</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="filter-panel" class="filter-panel" inert x-effect="$el.inert = !filtersOpen"><div class="filter-clip">
+      <form class="mb-3 grid gap-x-6 gap-y-2 pt-2 pb-3 md:mb-4 md:grid-cols-[7fr_5fr] lg:grid-cols-3" @submit.prevent>
+        <div class="lg:col-span-2">
+          <label class="mb-1 block text-[13px] font-semibold" for="search">Search the collection</label>
+          <input class="input field-archive" id="search" x-ref="search" type="search" placeholder="A character, a painting, a feeling…" x-model="filters.q" @input="onSearchInput($event)" @blur="captureSearch()" @keydown.enter="captureSearch()">
+        </div>
+        <div>
+          <label class="mb-1 block text-[13px] font-semibold" for="anime">Anime</label>
+          <select id="anime" class="select field-archive" x-model="filters.anime" @change="onFilterChange('anime')">
+            <option value="">All anime</option>
+            <template x-for="option in options.anime" :key="option"><option :value="option" x-text="option" :selected="option === filters.anime"></option></template>
+          </select>
+        </div>
+        <button type="button" class="flex min-h-11 w-fit items-center gap-1.5 text-left text-sm font-[650] md:col-span-2 lg:col-span-3" :aria-expanded="moreFiltersOpen" aria-controls="extra-filter-panel" @click="moreFiltersOpen = !moreFiltersOpen">
+          <svg class="disclosure-icon size-4" aria-hidden="true"><use href="assets/icons/lucide.svg#chevron-right"/></svg>More filters
+        </button>
+        <div id="extra-filter-panel" class="filter-panel md:col-span-2 lg:col-span-3" inert x-effect="$el.inert = !moreFiltersOpen"><div class="filter-clip">
+          <div class="grid gap-x-6 gap-y-2 pt-1 md:grid-cols-2 lg:grid-cols-3">
+            <div>
+              <label class="mb-1 block text-[13px] font-semibold" for="artist">Artist</label>
+              <select class="select field-archive" id="artist" x-model="filters.artist" @change="onFilterChange('artist')">
+                <option value="">All artists</option>
+                <template x-for="option in options.artist" :key="option"><option :value="option" x-text="option" :selected="option === filters.artist"></option></template>
+              </select>
+            </div>
+            <div>
+              <label class="mb-1 block text-[13px] font-semibold" for="artwork">Original artwork</label>
+              <select class="select field-archive" id="artwork" x-model="filters.artwork" @change="onFilterChange('artwork')">
+                <option value="">All original artworks</option>
+                <template x-for="option in options.artwork" :key="option"><option :value="option" x-text="option" :selected="option === filters.artwork"></option></template>
+              </select>
+            </div>
+          </div>
+        </div></div>
+      </form>
+    </div></div>
+
+    <div role="alert" x-show="status === 'error'" x-cloak class="py-10">
+      <p class="mb-3">The collection couldn’t load. Please try again.</p>
+      <button type="button" class="btn btn-archive gap-2" @click="$store.catalogue.load()"><svg class="size-4" aria-hidden="true"><use href="assets/icons/lucide.svg#rotate-cw"/></svg>Try again</button>
+    </div>
+
+    <div class="mb-5 flex flex-wrap items-start justify-between gap-2 text-sm md:items-center md:gap-x-6 md:gap-y-3" x-show="status === 'ready' && filtered.length && view !== 'slider'" x-cloak>
+      <p role="status" class="text-muted" x-text="rangeText"></p>
+      <div class="flex w-full items-center justify-between gap-3 md:w-auto">
+        <label for="page-size" x-text="view === 'list' ? 'AI Crossovers per batch' : 'AI Crossovers per page'">AI Crossovers per page</label>
+        <select id="page-size" class="select field-archive min-h-11 w-auto min-w-[76px] text-sm" aria-controls="pieces" :value="pageState?.size" @change="changePageSize($event.target.value)">
+          <template x-for="size in pageSizes" :key="size"><option :value="size" x-text="size" :selected="size === pageState?.size"></option></template>
+        </select>
+      </div>
+    </div>
+
+    <div id="pieces" x-ref="pieces" class="scroll-mt-5">
+      <template x-if="status === 'ready' && !filtered.length">
+        <div class="py-11">
+          <h3 class="mb-2 font-display text-title">No AI Crossovers found.</h3>
+          <p class="mb-4">Try another search or return to the full collection.</p>
+          <button type="button" class="btn btn-archive" @click="clearFilters(true)">Clear filters</button>
+        </div>
+      </template>
+
+      <template x-if="status === 'ready' && view === 'grid' && filtered.length">
+        <div class="-mx-4 grid gap-8 md:mx-0 md:grid-cols-2 md:gap-x-6 md:gap-y-7">
+          <template x-for="record in gridItems" :key="record.id">
+            <article class="border-b border-rule pb-4 md:border-0 md:pb-3">
+              <h3 class="mb-2.5 px-4 font-display text-[22px] leading-[1.35] font-[550] tracking-[-.02em] md:px-0 md:text-2xl"><a class="crossover-title title-link" :href="$crossover.href(record)" x-crossover-title="record"></a></h3>
+              <a class="preview-link relative block" :href="$crossover.href(record)"><img class="block aspect-video w-full object-contain" x-crossover-image="record"><span class="explore-tab" aria-hidden="true">Explore</span></a>
+              <div class="flex flex-wrap gap-x-4 px-4 text-[15px] leading-[1.4] text-muted md:px-0 md:text-credit">
+                <p class="mt-2 flex-[1_1_180px]" x-text="$crossover.mangaCredit(record)"></p>
+                <p class="mt-2 flex-[1_1_180px] text-right" x-text="$crossover.artistCredit(record)"></p>
+              </div>
+            </article>
+          </template>
+        </div>
+      </template>
+
+      <template x-if="status === 'ready' && view === 'list' && filtered.length">
+        <div class="-mx-4 md:mx-0">
+          <template x-for="record in listItems" :key="record.id">
+            <article data-list-entry class="grid grid-cols-1 gap-3 border-t border-ink py-6 [grid-template-areas:'copy'_'preview'_'action'] md:grid-cols-[36%_minmax(0,1fr)] md:gap-5 md:py-8 md:[grid-template-areas:'preview_copy'_'preview_action'] lg:grid-cols-[minmax(230px,36%)_minmax(0,1fr)_160px] lg:items-center lg:gap-8 lg:[grid-template-areas:'preview_copy_action']">
+              <div class="min-w-0 px-4 [grid-area:copy] md:px-0">
+                <h3 class="font-display text-[22px] leading-[1.35] font-[550] tracking-[-.02em] text-balance md:mb-2 md:text-[clamp(30px,3vw,44px)]"><a class="crossover-title title-link" :href="$crossover.href(record)" x-crossover-title="record"></a></h3>
+                <p class="hidden max-w-[55ch] text-[15px] md:block" x-text="record.artwork.description || ''"></p>
+              </div>
+              <div class="@container min-w-0 [grid-area:preview]">
+                <div class="grid grid-cols-1 gap-x-4 gap-y-2 text-credit text-muted [grid-template-areas:'manga'_'image'_'artist'] @min-[521px]:grid-cols-2 @min-[521px]:[grid-template-areas:'image_image'_'manga_artist']">
+                  <p class="px-4 [grid-area:manga] md:px-0" x-text="$crossover.mangaCredit(record)"></p>
+                  <a class="preview-link relative block [grid-area:image]" :href="$crossover.href(record)"><img class="block aspect-video w-full object-contain" x-crossover-image.list="record"><span class="explore-tab" aria-hidden="true">Explore</span></a>
+                  <p class="px-4 [grid-area:artist] md:px-0 @min-[521px]:text-right" x-text="$crossover.artistCredit(record)"></p>
+                </div>
+              </div>
+              <div class="flex flex-wrap justify-between gap-3 px-4 text-sm [grid-area:action] md:justify-start md:px-0 md:text-[15px] lg:flex-col">
+                <span class="tabular-nums">1920 × 1080</span>
+                <a class="inline-flex items-center gap-1.5 hover:text-art" :href="$crossover.href(record)">View details<svg class="size-4" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-right"/></svg></a>
+              </div>
+            </article>
+          </template>
+        </div>
+      </template>
+
+      <template x-if="status === 'ready' && view === 'slider' && slide">
+        <section class="grid gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(230px,1fr)] lg:gap-9" aria-label="AI Crossover viewer" aria-roledescription="carousel">
+          <div class="min-w-0 self-start border border-rule bg-panel">
+            <h3 class="p-3 font-display text-title"><a class="crossover-title title-link" :href="$crossover.href(slide)" x-crossover-title="slide"></a></h3>
+            <a class="preview-link relative isolate block bg-paper" :href="$crossover.href(slide)"><img class="block aspect-video w-full object-contain" x-ref="slideImage" x-crossover-image.large="slide"><span class="explore-tab" aria-hidden="true">Explore</span></a>
+            <div class="flex flex-wrap gap-x-4 bg-paper px-3 pb-2.5 text-credit text-muted">
+              <p class="mt-2 flex-[1_1_180px]" x-text="$crossover.mangaCredit(slide)"></p>
+              <p class="mt-2 flex-[1_1_180px] text-right" x-text="$crossover.artistCredit(slide)"></p>
+            </div>
+            <div class="flex items-center justify-between gap-3 px-3 py-2 md:px-4">
+              <button type="button" id="previous" class="btn btn-archive size-12 border-ink p-0" aria-label="Previous AI Crossover" :disabled="filtered.length === 1" @click="changeSlide(-1)" @keydown.left="slideKey($event)" @keydown.right="slideKey($event)"><svg class="size-5" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-left"/></svg></button>
+              <p role="status" class="text-center text-sm tabular-nums md:text-base"><span x-text="`${sliderPage} / ${filtered.length}`"></span> <span x-text="`— ${slide.anime.name}`"></span></p>
+              <button type="button" id="next" class="btn btn-archive size-12 border-ink p-0" aria-label="Next AI Crossover" :disabled="filtered.length === 1" @click="changeSlide(1)" @keydown.left="slideKey($event)" @keydown.right="slideKey($event)"><svg class="size-5" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-right"/></svg></button>
+            </div>
+          </div>
+          <aside class="sm:grid sm:grid-cols-2 sm:gap-x-6 lg:block">
+            <p class="hidden text-[15px] sm:block" x-text="slide.artwork.description || ''"></p>
+            <template x-if="slide.artwork.preview">
+              <figure class="my-4 flex items-center gap-4 border-t border-rule pt-4 sm:my-0 lg:my-5">
+                <img class="max-h-[85px] w-[100px] object-contain" :src="encodeURI(slide.artwork.preview)" :alt="`${slide.artwork.title} — original artwork`">
+                <figcaption class="text-[13px] font-[650] text-muted">The original artwork</figcaption>
+              </figure>
+            </template>
+          </aside>
+        </section>
+      </template>
+    </div>
+
+    <nav class="mt-7 flex flex-wrap items-center justify-between gap-2 border-t border-rule pt-5 md:justify-center md:gap-3" aria-label="Gallery pages" x-show="status === 'ready' && view === 'grid' && totalPages > 1" x-cloak>
+      <a class="btn btn-archive min-w-11 gap-1.5 px-2.5 text-sm md:px-3.5" :href="pageHref(pages.grid.page - 1)" rel="prev" aria-label="Previous page" aria-controls="pieces" x-show="pages.grid.page > 1" @click="goToPage($event, pages.grid.page - 1)"><svg class="size-4" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-left"/></svg>Previous</a>
+      <ul class="order-first flex basis-full flex-wrap items-center justify-center gap-1 tabular-nums md:order-none md:basis-auto">
+        <template x-for="(page, index) in pageNumbers" :key="index">
+          <li>
+            <template x-if="page === null"><span class="pagination-gap"><span aria-hidden="true">…</span><span class="sr-only">Skipped pages</span></span></template>
+            <template x-if="page !== null"><a class="btn btn-archive min-w-11 px-2.5 text-sm" :href="pageHref(page)" aria-controls="pieces" :aria-label="`Page ${page} of ${totalPages}`" :aria-current="page === pages.grid.page ? 'page' : null" @click="goToPage($event, page)" x-text="page"></a></template>
+          </li>
+        </template>
+      </ul>
+      <a class="btn btn-archive min-w-11 gap-1.5 px-2.5 text-sm md:px-3.5" :href="pageHref(pages.grid.page + 1)" rel="next" aria-label="Next page" aria-controls="pieces" x-show="pages.grid.page < totalPages" @click="goToPage($event, pages.grid.page + 1)">Next<svg class="size-4" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-right"/></svg></a>
+    </nav>
+
+    <div class="mt-7 border-t border-rule pt-5 text-center" x-show="status === 'ready' && view === 'list' && filtered.length" x-cloak>
+      <p class="mb-3 text-sm text-muted" x-text="listProgress"></p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <button type="button" class="btn btn-archive" aria-controls="pieces" :aria-label="loadMoreLabel" x-show="!listComplete" @click="loadMore()">Load more</button>
+        <a class="btn btn-archive gap-1.5" href="#collection-title" @click="goToTop($event)">Go to top<svg class="size-4" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-up"/></svg></a>
+      </div>
+    </div>
+
+    <noscript><p>Enable JavaScript to browse the collection.</p></noscript>
+  </section>
+
+  <section id="story" class="border-t border-rule bg-panel px-6 py-10 md:py-[75px] lg:px-12" aria-labelledby="story-title">
+    <div class="grid gap-6 lg:grid-cols-2">
+      <h2 id="story-title" class="font-display text-[36px] leading-[1.05] font-[650] tracking-[-.035em] md:text-[clamp(40px,6vw,76px)]">It started<br>with my TV.</h2>
+      <div id="about" class="max-w-[65ch] space-y-4">
+        <p class="text-[clamp(23px,3vw,34px)] leading-normal font-[650]">I wanted something a little more personal on my screen. I found a new way to look at art.</p>
+        <p>After experimenting with <a class="underline" href="https://cleanyour.tv/" target="_blank" rel="noopener noreferrer">CleanYourTV ↗</a> and setting up <a class="underline" href="https://github.com/CVasilakis/luncher" target="_blank" rel="noopener noreferrer">Luncher ↗</a>, I needed wallpapers for my new launcher. Anime felt like an obvious place to start.</p>
+        <p>I don’t know much about art, and I don’t always understand it. But sometimes a painting makes me stop and look. So I started bringing familiar characters into unfamiliar paintings: something I love, mixed with something I want to understand better.</p>
+        <p><a class="underline" href="story.html">Read the full story</a></p>
+        <details class="story-note border-t border-rule pt-3">
+          <summary class="min-h-11 cursor-pointer py-2.5 font-bold">A note on AI and the originals</summary>
+          <div class="story-note-content space-y-4">
+            <p>These wallpapers are AI-generated personal experiments. Using AI to reinterpret human-made art is controversial, and I don’t want to gloss over that. The original artworks and the people behind them are part of the story here, with credits and links to learn more.</p>
+            <p>This is an unofficial fan project. It isn’t affiliated with the artists’ estates, museums, anime creators, or rights holders. Image credits and source information are included with each piece.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="flex flex-wrap items-center justify-between gap-4 border-t border-rule px-6 py-7 lg:px-12" x-data="collectionUpdate">
+  <span class="block"><img class="h-auto w-24 sm:w-[126px]" src="assets/images/branding/animart-on-light-v1.png" width="1536" height="1024" alt="Animart"></span>
+  <section class="basis-full md:basis-auto" aria-labelledby="collection-update-title" x-show="ready" x-cloak>
+    <h2 id="collection-update-title" class="mb-2.5 text-[22px] font-medium tracking-[-.02em]">Collection update</h2>
+    <p class="text-[15px] leading-relaxed" x-show="stats.latest">Last added: <time :datetime="stats.latest" x-text="stats.latestLabel"></time></p>
+    <p class="text-[15px] leading-relaxed" x-text="totals"></p>
+  </section>
+  <button type="button" id="cookie-settings" class="cursor-pointer underline-offset-[5px] hover:underline" data-cc="show-preferencesModal" hidden>Cookie settings</button>
+  <a href="#collection">Back to collection ↑</a>
+  <p class="w-full text-sm text-muted" x-text="build"></p>
+</footer>
+
+<dialog id="crossover-dialog" class="crossover-dialog" aria-labelledby="crossover-title" x-data="crossoverDetail">
+  <div class="sticky top-0 z-[2] mb-6 flex items-center justify-between border-b border-rule bg-paper py-3.5 font-bold">
+    <span>AI Crossover details</span>
+    <button type="button" class="btn btn-archive gap-1.5" aria-label="Close AI Crossover details" @click="close()">Close<svg class="size-4" aria-hidden="true"><use href="assets/icons/lucide.svg#x"/></svg></button>
+  </div>
+  <template x-if="record">
+    <div>
+      <div class="grid items-end gap-3 lg:grid-cols-[2fr_1fr]">
+        <div>
+          <h2 id="crossover-title" class="crossover-title mb-3.5 font-display text-detail" x-crossover-title="record"></h2>
+          <p x-text="subtitle"></p>
+        </div>
+        <details class="download-picker" x-data="downloadPicker" @toggle="toggled()">
+          <summary x-ref="trigger" :aria-label="triggerLabel" title="Download options"><svg class="size-5" aria-hidden="true"><use href="assets/icons/lucide.svg#download"/></svg></summary>
+          <div class="download-panel" x-ref="panel">
+            <template x-for="group in groups" :key="group.height">
+              <section class="download-group">
+                <h3 class="download-group-title" x-text="group.title"></h3>
+                <template x-for="file in files(group.height)" :key="file.path">
+                  <a class="download-file" :href="$crossover.fileUrl(file.path)" :download="file.filename || ''" @click="requested(file)">
+                    <strong x-text="fileLabel(file)"></strong>
+                    <span class="download-size"><span x-text="fileSize(file)"></span><svg class="size-4" aria-hidden="true"><use href="assets/icons/lucide.svg#download"/></svg></span>
+                  </a>
+                </template>
+              </section>
+            </template>
+          </div>
+        </details>
+      </div>
+
+      <div class="my-6 flex flex-wrap items-center gap-x-6 gap-y-3" :class="showWipe && 'max-md:hidden'">
+        <div class="join flex md:inline-flex" role="group" aria-label="Original and AI Crossover comparison">
+          <button type="button" class="btn btn-archive join-item flex-1 md:flex-none md:px-5" :aria-pressed="mode === 'original'" @click="setMode('original')">Original</button>
+          <button type="button" class="btn btn-archive join-item flex-1 md:flex-none md:px-5" :aria-pressed="mode === 'both'" @click="setMode('both')">Both</button>
+          <button type="button" class="btn btn-archive join-item flex-1 md:flex-none md:px-5" :aria-pressed="mode === 'crossover'" @click="setMode('crossover')">AI Crossover</button>
+        </div>
+        <p class="basis-full text-sm text-muted">Select an image to expand it. Select it again or choose Both to compare.</p>
+      </div>
+      <div class="art-comparison" x-ref="comparison" :data-mode="mode" :class="showWipe && 'max-md:hidden'">
+        <figure data-image="original">
+          <template x-if="hasOriginal">
+            <button type="button" class="expand-comparison" :aria-label="expandLabel('original')" @click="toggleExpanded('original')"><img :src="encodeURI(record.artwork.preview)" :alt="`${record.artwork.title} by ${record.artwork.artist}`"></button>
+          </template>
+          <template x-if="!hasOriginal"><p>Original preview unavailable.</p></template>
+          <figcaption class="pt-3 text-sm font-[650] text-muted">The original artwork</figcaption>
+        </figure>
+        <figure data-image="crossover">
+          <button type="button" class="expand-comparison" :aria-label="expandLabel('crossover')" @click="toggleExpanded('crossover')"><img x-crossover-image.large="record"></button>
+          <figcaption class="pt-3 text-sm font-[650] text-muted">The AI Crossover</figcaption>
+        </figure>
+      </div>
+
+      <template x-if="showWipe">
+        <div class="comparison-wipe my-6 md:hidden" :style="`--reveal: ${reveal}%`">
+          <div class="wipe-frame" @pointerdown="wipeDown($event)" @pointermove="wipeMove($event)" @pointerup="wipeUp($event)" @pointercancel="wipeCancel()" @lostpointercapture="wipeCancel()">
+            <img :src="encodeURI(record.artwork.preview)" :alt="`${record.artwork.title} — original`" @error="wipeBroken = true">
+            <div class="wipe-overlay"><img x-crossover-image.large="record"></div>
+            <span class="wipe-label left-2.5">Original</span>
+            <span class="wipe-label right-2.5">AI Crossover</span>
+            <span class="wipe-divider" aria-hidden="true"><span class="wipe-handle"><svg class="size-6" aria-hidden="true"><use href="assets/icons/lucide.svg#chevrons-left-right"/></svg></span></span>
+            <input class="wipe-input" x-ref="wipeInput" type="range" min="0" max="100" aria-label="Reveal AI Crossover" x-model.number="reveal" :aria-valuetext="`${reveal}% AI Crossover revealed`">
+          </div>
+          <p class="mt-3 text-[13px]">Drag to compare. Images retain their own proportions.</p>
+        </div>
+      </template>
+
+      <div class="mt-2 grid gap-6 md:grid-cols-2">
+        <section>
+          <h3 class="mb-2 text-[28px] font-bold tracking-[-.035em]">Behind the artwork</h3>
+          <p class="mb-2 max-w-[65ch]" x-text="record.artwork.description || ''"></p>
+          <template x-if="external(record.artwork.sourceUrl)"><a class="inline-flex items-center gap-1 underline" :href="record.artwork.sourceUrl" target="_blank" rel="noopener noreferrer">View the original<svg class="size-4" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-up-right"/></svg></a></template>
+        </section>
+        <section>
+          <h3 class="mb-2 text-[28px] font-bold tracking-[-.035em]">From the anime</h3>
+          <p class="mb-2 max-w-[65ch]" x-text="record.anime.description || ''"></p>
+          <ul class="flex flex-col gap-1" :class="record.anime.films && 'list-disc pl-5'">
+            <template x-for="link in animeLinks.filter(item => external(item.url))" :key="link.url">
+              <li><a class="inline-flex items-center gap-1 underline" :href="link.url" target="_blank" rel="noopener noreferrer"><span x-text="link.label"></span><svg class="size-4 shrink-0" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-up-right"/></svg></a></li>
+            </template>
+          </ul>
+        </section>
+      </div>
+
+      <template x-if="(record.artwork.links || []).some(link => external(link.url))">
+        <section class="mt-7 border-t border-rule pt-6">
+          <h3 class="mb-3 text-[28px] font-bold tracking-[-.035em]">Interesting links</h3>
+          <ul :class="(record.artwork.links || []).filter(link => external(link.url)).length > 1 && 'list-disc pl-5'">
+            <template x-for="link in (record.artwork.links || []).filter(item => external(item.url))" :key="link.url">
+              <li><a class="inline-flex items-center gap-1 py-2 underline [overflow-wrap:anywhere]" :href="link.url" target="_blank" rel="noopener noreferrer"><span x-text="link.label"></span><svg class="size-4 shrink-0" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-up-right"/></svg></a></li>
+            </template>
+          </ul>
+        </section>
+      </template>
+
+      <section class="mt-6 border-t border-rule bg-panel px-[clamp(14px,3vw,28px)] py-5" x-data="promptDisclosure">
+        <h3 class="text-[28px] font-bold tracking-[-.035em]">The Prompt</h3>
+        <p role="status" class="mt-4" x-show="status === 'loading'">Loading the original prompt…</p>
+        <div x-show="status === 'error'" x-cloak class="mt-4">
+          <p class="mb-3">The prompt couldn’t load.</p>
+          <button type="button" class="btn btn-archive gap-2" @click="load(record.id)"><svg class="size-4" aria-hidden="true"><use href="assets/icons/lucide.svg#rotate-cw"/></svg>Try again</button>
+        </div>
+        <p class="mt-4" x-show="status === 'missing'" x-cloak>The original generation prompt hasn’t been added to this AI Crossover yet.</p>
+        <div x-show="status === 'ready'" x-cloak>
+          <p class="prompt-text prompt-preview mt-4 max-w-[70ch]" aria-hidden="true" x-show="!expanded" x-text="text"></p>
+          <div id="full-prompt" x-show="expanded">
+            <p class="mt-4 max-w-[70ch] text-sm text-muted" x-show="note" x-text="note"></p>
+            <p class="prompt-text mt-4 max-w-[70ch]" x-text="text"></p>
+            <button type="button" class="btn btn-archive mt-4 gap-2" @click="copy()"><svg class="size-4" aria-hidden="true"><use href="assets/icons/lucide.svg#copy"/></svg>Copy prompt</button>
+            <p role="status" class="mt-2 min-h-6 text-sm" x-text="copyStatus"></p>
+          </div>
+          <button type="button" class="block min-h-11 cursor-pointer border-b border-current py-2.5 text-left font-bold hover:text-brand" aria-controls="full-prompt" :aria-expanded="expanded" @click="expanded = !expanded" x-text="expanded ? 'Click here to hide' : 'Click here to view more'"></button>
+        </div>
+      </section>
+
+      <section class="mt-7 space-y-2 border-t border-rule pt-6 text-sm">
+        <h3 class="text-2xl font-bold tracking-[-.035em]">Credits &amp; sources</h3>
+        <p><span x-text="$crossover.mangaCredit(record) + '.'"></span> <template x-if="external(record.anime.mangaSourceUrl)"><a class="inline-flex items-center gap-1 underline" :href="record.anime.mangaSourceUrl" target="_blank" rel="noopener noreferrer">Manga creator &amp; source<svg class="size-4" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-up-right"/></svg></a></template></p>
+        <p x-text="`${record.artwork.credit || record.artwork.artist} ${record.artwork.reuseTerms || ''}`"></p>
+        <template x-if="external(record.artwork.previewSourceUrl)"><a class="inline-flex items-center gap-1 underline" :href="record.artwork.previewSourceUrl" target="_blank" rel="noopener noreferrer">Image source &amp; rights<svg class="size-4" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-up-right"/></svg></a></template>
+        <p>AI Crossover: an AI-generated fan experiment. No affiliation with the original creators or rights holders.</p>
+      </section>
+    </div>
+  </template>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,478 @@
+@import "tailwindcss" source(none);
+@source "../public";
+@source not "../public/assets/vendor";
+@plugin "daisyui" {
+  themes: false;
+  logs: false;
+}
+
+/* Cel Archive: see docs/design.md for the decisions behind these tokens. */
+@plugin "daisyui/theme" {
+  name: "cel-archive";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #ebe4f3;
+  --color-base-200: #e8def3;
+  --color-base-300: #a995bb;
+  --color-base-content: #29163b;
+  --color-primary: #29163b;
+  --color-primary-content: #ebe4f3;
+  --color-secondary: #633988;
+  --color-secondary-content: #ffffff;
+  --color-accent: #b83b28;
+  --color-accent-content: #ffffff;
+  --color-neutral: #182a43;
+  --color-neutral-content: #fffaf4;
+  --color-info: #182a43;
+  --color-info-content: #fffaf4;
+  --color-success: #2f5d3a;
+  --color-success-content: #ffffff;
+  --color-warning: #8a5a00;
+  --color-warning-content: #ffffff;
+  --color-error: #b83b28;
+  --color-error-content: #ffffff;
+  --radius-selector: 0;
+  --radius-field: 0;
+  --radius-box: 0;
+  --size-selector: .25rem;
+  --size-field: .25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --breakpoint-sm: 36rem;
+  --breakpoint-lg: 62rem;
+  --breakpoint-xl: 75rem;
+
+  --font-sans: Source, sans-serif;
+  --font-display: Fraunces, serif;
+
+  --color-paper: #ebe4f3;
+  --color-ink: #29163b;
+  --color-brand: #633988;
+  --color-rule: #a995bb;
+  --color-panel: #e8def3;
+  --color-muted: #614e72;
+  --color-anime: #182a43;
+  --color-art: #b83b28;
+  --color-cross: #5d5862;
+  --color-field: #faf7fd;
+  --color-cream: #fffaf4;
+  --color-cream-rule: #c7b7a9;
+  --color-peach: #f5e5db;
+  --color-cream-divider: #d8c9bc;
+
+  --text-display: clamp(2.5rem, 4.4vw, 4.25rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -.035em;
+  --text-display--font-weight: 650;
+  --text-title: clamp(1.25rem, 2vw, 1.75rem);
+  --text-title--line-height: 1.35;
+  --text-title--letter-spacing: -.02em;
+  --text-title--font-weight: 550;
+  --text-detail: clamp(2rem, 4vw, 3.25rem);
+  --text-detail--line-height: 1.35;
+  --text-detail--letter-spacing: -.035em;
+  --text-detail--font-weight: 550;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.5;
+  --text-credit: .875rem;
+  --text-credit--line-height: 1.4;
+
+  --ease-archive: cubic-bezier(.22, 1, .36, 1);
+}
+
+@font-face {
+  font-family: Fraunces;
+  src: url("../fonts/fraunces.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Source;
+  src: url("../fonts/source-sans-3.ttf") format("truetype");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+  a { color: inherit; text-underline-offset: 5px; }
+  ::selection { background: var(--color-brand); color: #fff; }
+  :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 5px; }
+  body:has(dialog[open]) { overflow: hidden; }
+  [x-cloak] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+/* daisyUI controls, squared and quietened for the archive. Utilities outrank daisyUI's nested layers. */
+@utility btn-archive {
+  --btn-bg: transparent;
+  --btn-fg: var(--color-ink);
+  --btn-border: var(--color-rule);
+  --btn-shadow: none;
+  --btn-inset: 0 0 0 0 transparent;
+  --btn-p: .875rem;
+  height: auto;
+  min-height: 2.75rem;
+  font-size: .9375rem;
+  font-weight: 400;
+  &:hover { --btn-bg: var(--color-panel); --btn-border: var(--color-ink); }
+  &[aria-pressed="true"], &[aria-current="page"], &[aria-expanded="true"].btn-toggle {
+    --btn-bg: var(--color-ink);
+    --btn-fg: var(--color-paper);
+    --btn-border: var(--color-ink);
+  }
+  &:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 5px; }
+}
+@utility field-archive {
+  --input-color: var(--color-rule);
+  min-height: 3rem;
+  height: auto;
+  width: 100%;
+  background-color: var(--color-field);
+  font-size: var(--text-body);
+  caret-color: var(--color-brand);
+  box-shadow: none;
+  &:focus, &:focus-within {
+    --input-color: var(--color-brand);
+    box-shadow: none;
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+/* Paired titles keep anime navy, the cross muted, and original works vermilion. */
+@utility crossover-title {
+  & .title-anime { color: var(--color-anime); }
+  & .title-cross { color: var(--color-cross); }
+  & .title-art { color: var(--color-art); }
+}
+@utility title-link {
+  text-decoration: none;
+  text-underline-offset: 4px;
+  &:hover, &:focus-visible, &:active { text-decoration: underline; }
+}
+
+@layer components {
+  .skip-link {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    z-index: 30;
+    padding: 12px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .skip-link:focus { top: 12px; }
+
+  /* A semicircular tab joins each preview to its caption. */
+  .explore-tab {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 40px;
+    padding-top: 7px;
+    transform: translateX(-50%);
+    border-radius: 38px 38px 0 0;
+    background: linear-gradient(to bottom, rgb(235 228 243 / .68), var(--color-paper) 90%);
+    color: var(--color-ink);
+    font: 600 12px/1 var(--font-sans);
+    pointer-events: none;
+  }
+  .preview-link:hover .explore-tab,
+  .preview-link:focus-visible .explore-tab {
+    background: linear-gradient(to bottom, rgb(235 228 243 / .88), var(--color-paper) 90%);
+  }
+  @media (max-width: 47.99rem) {
+    .explore-tab { width: 68px; height: 36px; padding-top: 6px; font-size: 11px; }
+  }
+
+  .image-unavailable {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    padding: 16px;
+    background: var(--color-panel);
+    color: var(--color-muted);
+    font-size: var(--text-credit);
+    text-align: center;
+  }
+
+  /* Filter disclosures animate their height through a collapsing grid row. */
+  .filter-panel { display: grid; grid-template-rows: 1fr; opacity: 1; }
+  .filter-panel[inert] { grid-template-rows: 0fr; opacity: 0; }
+  .filter-clip { min-height: 0; overflow: clip; display: flow-root; }
+  [aria-expanded="true"] > .disclosure-icon { transform: rotate(90deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    .filter-panel {
+      transition: grid-template-rows 350ms var(--ease-archive), opacity 350ms var(--ease-archive);
+    }
+    .disclosure-icon { transition: transform 350ms var(--ease-archive); }
+  }
+
+  /* Downloads: a native disclosure with a viewport-positioned warm panel. */
+  .download-picker > summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    border: 1px solid var(--color-rule);
+    color: var(--color-anime);
+    cursor: pointer;
+    list-style: none;
+  }
+  .download-picker > summary::-webkit-details-marker { display: none; }
+  .download-picker > summary:hover { background: var(--color-panel); }
+  .download-picker[open] > summary {
+    border-color: var(--color-anime);
+    background: var(--color-anime);
+    color: var(--color-cream);
+  }
+  .download-panel {
+    position: fixed;
+    z-index: 20;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--color-cream-rule);
+    border-radius: 14px;
+    background: var(--color-cream);
+    color: var(--color-anime);
+    text-align: left;
+  }
+  .download-group + .download-group {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-cream-divider);
+  }
+  .download-group-title {
+    margin: 0 0 4px;
+    color: var(--color-art);
+    font: 650 13px/1.3 var(--font-sans);
+  }
+  .download-file {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    padding: 8px 6px;
+    border-radius: 4px;
+    font: 400 14px/1.4 var(--font-sans);
+    text-decoration: none;
+  }
+  .download-file:hover, .download-file:focus-visible { background: var(--color-peach); }
+  .download-file:focus-visible { outline-offset: 2px; }
+  .download-size { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 650; }
+
+  .pagination-gap { padding-inline: 8px; color: var(--color-muted); }
+
+  /* Detail dialog. */
+  .crossover-dialog {
+    width: min(1120px, calc(100% - 40px));
+    max-width: none;
+    max-height: calc(100dvh - 40px);
+    margin: auto;
+    padding: 0 32px 32px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    overflow-y: auto;
+  }
+  .crossover-dialog::backdrop { background: rgb(28 15 42 / .78); }
+  @media (max-width: 47.99rem) {
+    .crossover-dialog {
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      padding: 0 16px 28px;
+      border: 0;
+    }
+  }
+
+  /* Comparison: images keep their own proportions; one can expand. */
+  .art-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; overflow: hidden; }
+  .art-comparison figure { min-width: 0; margin: 0; }
+  .art-comparison img {
+    width: 100%;
+    height: 320px;
+    object-fit: contain;
+    background: var(--color-panel);
+    transform-origin: center;
+  }
+  .art-comparison:not([data-mode="both"]) { grid-template-columns: 1fr; }
+  .art-comparison[data-mode="original"] [data-image="crossover"],
+  .art-comparison[data-mode="crossover"] [data-image="original"] { display: none; }
+  .art-comparison:not([data-mode="both"]) img { height: min(55vh, 540px); }
+  .expand-comparison {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+  }
+  .art-comparison:not([data-mode="both"]) .expand-comparison { cursor: zoom-out; }
+  .expand-comparison:focus-visible { outline-offset: 4px; }
+  @media (max-width: 47.99rem) {
+    .art-comparison { grid-template-columns: 1fr; gap: 18px; }
+    .art-comparison img, .art-comparison:not([data-mode="both"]) img { height: auto; max-height: 55vh; }
+  }
+
+  /* Phone comparison wipe; the frame maps pointer drags to the range input. */
+  .comparison-wipe { --reveal: 50%; }
+  .wipe-frame {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--color-panel);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: ew-resize;
+  }
+  .wipe-frame > img, .wipe-overlay, .wipe-overlay img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .wipe-overlay { background: var(--color-panel); clip-path: inset(0 0 0 calc(100% - var(--reveal))); }
+  .wipe-label {
+    position: absolute;
+    top: 10px;
+    padding: 5px 10px;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-size: 12px;
+    pointer-events: none;
+  }
+  .wipe-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% - var(--reveal));
+    border-left: 2px solid var(--color-paper);
+    pointer-events: none;
+  }
+  .wipe-handle {
+    position: absolute;
+    bottom: 14px;
+    left: -23px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    box-shadow: 0 2px 8px #29163b55;
+  }
+  .wipe-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    direction: rtl;
+    pointer-events: none;
+  }
+  .wipe-frame:focus-within { outline: 3px solid var(--color-brand); outline-offset: 3px; }
+
+  /* Prompt disclosure: a faded three-line preview. */
+  .prompt-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }
+  .prompt-preview {
+    max-height: 5.1em;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+  }
+
+  /* The story note opens with the same eased height transition as filters. */
+  @media (prefers-reduced-motion: no-preference) {
+    .story-note::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 350ms var(--ease-archive), opacity 350ms var(--ease-archive),
+        content-visibility 350ms allow-discrete;
+    }
+    .story-note[open]::details-content { grid-template-rows: 1fr; opacity: 1; }
+    .story-note-content { min-height: 0; overflow: clip; }
+  }
+}
+
+/* CookieConsent theme, mapped to Cel Archive tokens. */
+#cc-main {
+  --cc-font-family: Source, sans-serif;
+  --cc-bg: var(--color-paper);
+  --cc-primary-color: var(--color-ink);
+  --cc-secondary-color: var(--color-ink);
+  --cc-btn-primary-bg: var(--color-ink);
+  --cc-btn-primary-hover-bg: var(--color-art);
+  --cc-btn-secondary-bg: var(--color-panel);
+  --cc-modal-border-radius: 0;
+  --cc-btn-border-radius: 0;
+}
+#cc-main .cm.cm--box {
+  max-width: 32em;
+  border: 1px solid var(--color-ink);
+}
+#cc-main .cm.cm--box::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--color-art);
+  animation: cookie-countdown-drain var(--countdown-duration) linear forwards;
+  animation-play-state: var(--countdown-play-state, running);
+  transform-origin: left;
+  pointer-events: none;
+}
+@keyframes cookie-countdown-drain {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+#cc-main #cookie-countdown {
+  font-variant-numeric: tabular-nums;
+}
+#cc-main .pm .pm__close-btn {
+  display: none;
+}
+#cc-main .cm .cm__texts {
+  min-height: 108px;
+  padding-right: 88px;
+  background: url("../images/cookie-illustration.webp") right 12px bottom / auto 96px no-repeat;
+}
+#cc-main .cm .cm__title {
+  font: 550 1.5rem/1.1 Fraunces, serif;
+}
+@media (max-width: 480px) {
+  #cc-main .cm .cm__texts {
+    min-height: 84px;
+    padding-right: 64px;
+    background-size: auto 72px;
+    background-position: right 6px bottom;
+  }
+}

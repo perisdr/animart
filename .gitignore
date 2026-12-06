@@ -8,3 +8,10 @@ node_modules/
 dist/
 .DS_Store
 Thumbs.db
+
+# Build output and retired upload folder
+public/assets/css/styles.css
+publish/
+
+# Local agent workspace: reports, comparisons and helper scripts (see AGENTS.md)
+work_done/

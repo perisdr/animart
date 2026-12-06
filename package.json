@@ -1,0 +1,23 @@
+{
+  "name": "animart",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Animart: AI Crossovers of anime and paintings, made as 16:9 TV wallpapers.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./public/assets/css/styles.css --minify",
+    "watch": "tailwindcss -i ./src/input.css -o ./public/assets/css/styles.css --watch",
+    "vendor": "node scripts/sync_vendor.mjs",
+    "test": "node --test \"scripts/tests/*.test.cjs\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "alpinejs": "3.17.6",
+    "daisyui": "5.8.3",
+    "lucide-static": "1.88.0",
+    "tailwindcss": "4.3.5"
+  }
+}

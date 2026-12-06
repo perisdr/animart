@@ -5,25 +5,25 @@
     "quality": 95,
     "outputs": [
       {
-        "path": "Assets/Death Note/tinified/Death Note X Nighthawks X 640x360.webp",
+        "path": "assets/images/crossovers/death-note-nighthawks-640.webp",
         "width": 640,
         "height": 360,
         "bytes": 65232
       },
       {
-        "path": "Assets/Death Note/tinified/death-note-nighthawks-1280.webp",
+        "path": "assets/images/crossovers/death-note-nighthawks-1280.webp",
         "width": 1280,
         "height": 720,
         "bytes": 228060
       },
       {
-        "path": "Assets/Death Note/tinified/Death Note X Nighthawks X 1080p.webp",
+        "path": "files/death-note/death-note-nighthawks-1080p.webp",
         "width": 1920,
         "height": 1080,
         "bytes": 428976
       },
       {
-        "path": "Assets/Death Note/tinified/Death Note X Nighthawks X 2160p.webp",
+        "path": "files/death-note/death-note-nighthawks-2160p.webp",
         "width": 3840,
         "height": 2160,
         "bytes": 965608
@@ -36,25 +36,25 @@
     "quality": 95,
     "outputs": [
       {
-        "path": "Assets/Death Note/tinified/Death Note X The Death of Marat X 640x360.webp",
+        "path": "assets/images/crossovers/death-note-the-death-of-marat-640.webp",
         "width": 640,
         "height": 360,
         "bytes": 53000
       },
       {
-        "path": "Assets/Death Note/tinified/death-note-the-death-of-marat-1280.webp",
+        "path": "assets/images/crossovers/death-note-the-death-of-marat-1280.webp",
         "width": 1280,
         "height": 720,
         "bytes": 204316
       },
       {
-        "path": "Assets/Death Note/tinified/Death Note X The Death of Marat X 1080p.webp",
+        "path": "files/death-note/death-note-the-death-of-marat-1080p.webp",
         "width": 1920,
         "height": 1080,
         "bytes": 378780
       },
       {
-        "path": "Assets/Death Note/tinified/Death Note X The Death of Marat X 2160p.webp",
+        "path": "files/death-note/death-note-the-death-of-marat-2160p.webp",
         "width": 3840,
         "height": 2160,
         "bytes": 874592
@@ -67,25 +67,25 @@
     "quality": 95,
     "outputs": [
       {
-        "path": "Assets/Death Note/tinified/Death Note X The Scream X 640x360.webp",
+        "path": "assets/images/crossovers/death-note-the-scream-640.webp",
         "width": 640,
         "height": 360,
         "bytes": 132636
       },
       {
-        "path": "Assets/Death Note/tinified/death-note-the-scream-1280.webp",
+        "path": "assets/images/crossovers/death-note-the-scream-1280.webp",
         "width": 1280,
         "height": 720,
         "bytes": 480628
       },
       {
-        "path": "Assets/Death Note/tinified/Death Note X The Scream X 1080p.webp",
+        "path": "files/death-note/death-note-the-scream-1080p.webp",
         "width": 1920,
         "height": 1080,
         "bytes": 917140
       },
       {
-        "path": "Assets/Death Note/tinified/Death Note X The Scream X 2160p.webp",
+        "path": "files/death-note/death-note-the-scream-2160p.webp",
         "width": 3840,
         "height": 2160,
         "bytes": 1986124
@@ -98,25 +98,25 @@
     "quality": 95,
     "outputs": [
       {
-        "path": "Assets/Death Note/tinified/Death Note X The Son of Man X 640x360.webp",
+        "path": "assets/images/crossovers/death-note-the-son-of-man-640.webp",
         "width": 640,
         "height": 360,
         "bytes": 76972
       },
       {
-        "path": "Assets/Death Note/tinified/death-note-the-son-of-man-1280.webp",
+        "path": "assets/images/crossovers/death-note-the-son-of-man-1280.webp",
         "width": 1280,
         "height": 720,
         "bytes": 251030
       },
       {
-        "path": "Assets/Death Note/tinified/Death Note X The Son of Man X 1080p.webp",
+        "path": "files/death-note/death-note-the-son-of-man-1080p.webp",
         "width": 1920,
         "height": 1080,
         "bytes": 438670
       },
       {
-        "path": "Assets/Death Note/tinified/Death Note X The Son of Man X 2160p.webp",
+        "path": "files/death-note/death-note-the-son-of-man-2160p.webp",
         "width": 3840,
         "height": 2160,
         "bytes": 965884
@@ -129,25 +129,25 @@
     "quality": 95,
     "outputs": [
       {
-        "path": "Assets/Demon Slayer/tinified/Demon Slayer X Rain, Steam, and Speed X 640x360.webp",
+        "path": "assets/images/crossovers/demon-slayer-mugen-train-turner-640.webp",
         "width": 640,
         "height": 360,
         "bytes": 120036
       },
       {
-        "path": "Assets/Demon Slayer/tinified/demon-slayer-mugen-train-turner-1280.webp",
+        "path": "assets/images/crossovers/demon-slayer-mugen-train-turner-1280.webp",
         "width": 1280,
         "height": 720,
         "bytes": 412232
       },
       {
-        "path": "Assets/Demon Slayer/tinified/Demon Slayer X Rain, Steam, and Speed X 1080p.webp",
+        "path": "files/demon-slayer/demon-slayer-rain-steam-and-speed-1080p.webp",
         "width": 1920,
         "height": 1080,
         "bytes": 781478
       },
       {
-        "path": "Assets/Demon Slayer/tinified/Demon Slayer X Rain, Steam, and Speed X 2160p.webp",
+        "path": "files/demon-slayer/demon-slayer-rain-steam-and-speed-2160p.webp",
         "width": 3840,
         "height": 2160,
         "bytes": 1590844
@@ -160,25 +160,25 @@
     "quality": 95,
     "outputs": [
       {
-        "path": "Assets/Demon Slayer/tinified/Demon Slayer X Fine Wind, Clear Morning X 640x360.webp",
+        "path": "assets/images/crossovers/demon-slayer-rengoku-red-fuji-640.webp",
         "width": 640,
         "height": 360,
         "bytes": 133300
       },
       {
-        "path": "Assets/Demon Slayer/tinified/demon-slayer-rengoku-red-fuji-1280.webp",
+        "path": "assets/images/crossovers/demon-slayer-rengoku-red-fuji-1280.webp",
         "width": 1280,
         "height": 720,
         "bytes": 487370
       },
       {
-        "path": "Assets/Demon Slayer/tinified/Demon Slayer X Fine Wind, Clear Morning X 1080p.webp",
+        "path": "files/demon-slayer/demon-slayer-fine-wind-clear-morning-1080p.webp",
         "width": 1920,
         "height": 1080,
         "bytes": 944184
       },
       {
-        "path": "Assets/Demon Slayer/tinified/Demon Slayer X Fine Wind, Clear Morning X 2160p.webp",
+        "path": "files/demon-slayer/demon-slayer-fine-wind-clear-morning-2160p.webp",
         "width": 3840,
         "height": 2160,
         "bytes": 2065400
@@ -191,25 +191,25 @@
     "quality": 95,
     "outputs": [
       {
-        "path": "Assets/Demon Slayer/tinified/Demon Slayer X The Japanese Footbridge X 640x360.webp",
+        "path": "assets/images/crossovers/demon-slayer-shinobu-monet-garden-640.webp",
         "width": 640,
         "height": 360,
         "bytes": 158292
       },
       {
-        "path": "Assets/Demon Slayer/tinified/demon-slayer-shinobu-monet-garden-1280.webp",
+        "path": "assets/images/crossovers/demon-slayer-shinobu-monet-garden-1280.webp",
         "width": 1280,
         "height": 720,
         "bytes": 562598
       },
       {
-        "path": "Assets/Demon Slayer/tinified/Demon Slayer X The Japanese Footbridge X 1080p.webp",
+        "path": "files/demon-slayer/demon-slayer-the-japanese-footbridge-1080p.webp",
         "width": 1920,
         "height": 1080,
         "bytes": 1095058
       },
       {
-        "path": "Assets/Demon Slayer/tinified/Demon Slayer X The Japanese Footbridge X 2160p.webp",
+        "path": "files/demon-slayer/demon-slayer-the-japanese-footbridge-2160p.webp",
         "width": 3840,
         "height": 2160,
         "bytes": 2388328
@@ -222,25 +222,25 @@
     "quality": 95,
     "outputs": [
       {
-        "path": "Assets/Demon Slayer/tinified/Demon Slayer X The Great Wave off Kanagawa X 640x360.webp",
+        "path": "assets/images/crossovers/demon-slayer-tanjiro-great-wave-corrected-640.webp",
         "width": 640,
         "height": 360,
         "bytes": 148700
       },
       {
-        "path": "Assets/Demon Slayer/tinified/demon-slayer-tanjiro-great-wave-corrected-1280.webp",
+        "path": "assets/images/crossovers/demon-slayer-tanjiro-great-wave-corrected-1280.webp",
         "width": 1280,
         "height": 720,
         "bytes": 511070
       },
       {
-        "path": "Assets/Demon Slayer/tinified/Demon Slayer X The Great Wave off Kanagawa X 1080p.webp",
+        "path": "files/demon-slayer/demon-slayer-the-great-wave-off-kanagawa-1080p.webp",
         "width": 1920,
         "height": 1080,
         "bytes": 904398
       },
       {
-        "path": "Assets/Demon Slayer/tinified/Demon Slayer X The Great Wave off Kanagawa X 2160p.webp",
+        "path": "files/demon-slayer/demon-slayer-the-great-wave-off-kanagawa-2160p.webp",
         "width": 3840,
         "height": 2160,
         "bytes": 1917176
@@ -253,25 +253,25 @@
     "quality": 95,
     "outputs": [
       {
-        "path": "Assets/Demon Slayer/tinified/Demon Slayer X The Abbey in the Oakwood X 640x360.webp",
+        "path": "assets/images/crossovers/demon-slayer-tanjiro-moonlit-temple-640.webp",
         "width": 640,
         "height": 360,
         "bytes": 125340
       },
       {
-        "path": "Assets/Demon Slayer/tinified/demon-slayer-tanjiro-moonlit-temple-1280.webp",
+        "path": "assets/images/crossovers/demon-slayer-tanjiro-moonlit-temple-1280.webp",
         "width": 1280,
         "height": 720,
         "bytes": 436920
       },
       {
-        "path": "Assets/Demon Slayer/tinified/Demon Slayer X The Abbey in the Oakwood X 1080p.webp",
+        "path": "files/demon-slayer/demon-slayer-the-abbey-in-the-oakwood-1080p.webp",
         "width": 1920,
         "height": 1080,
         "bytes": 812212
       },
       {
-        "path": "Assets/Demon Slayer/tinified/Demon Slayer X The Abbey in the Oakwood X 2160p.webp",
+        "path": "files/demon-slayer/demon-slayer-the-abbey-in-the-oakwood-2160p.webp",
         "width": 3840,
         "height": 2160,
         "bytes": 1669962
@@ -284,25 +284,25 @@
     "quality": 95,
     "outputs": [
       {
-        "path": "Assets/FMA/tinified/Fullmetal Alchemist X The Creation of Adam X 640x360.webp",
+        "path": "assets/images/crossovers/fma-fma-creation-of-adam-1920x1080-640.webp",
         "width": 640,
         "height": 360,
         "bytes": 99116
       },
       {
-        "path": "Assets/FMA/tinified/fma-fma-creation-of-adam-1920x1080-1280.webp",
+        "path": "assets/images/crossovers/fma-fma-creation-of-adam-1920x1080-1280.webp",
         "width": 1280,
         "height": 720,
         "bytes": 329226
       },
       {
-        "path": "Assets/FMA/tinified/Fullmetal Alchemist X The Creation of Adam X 1080p.webp",
+        "path": "files/fma/fullmetal-alchemist-the-creation-of-adam-1080p.webp",
         "width": 1920,
         "height": 1080,
         "bytes": 582316
       },
       {
-        "path": "Assets/FMA/tinified/Fullmetal Alchemist X The Creation of Adam X 2160p.webp",
+        "path": "files/fma/fullmetal-alchemist-the-creation-of-adam-2160p.webp",
         "width": 3840,
         "height": 2160,
         "bytes": 1159522
@@ -315,25 +315,25 @@
     "quality": 95,
     "outputs": [
       {
-        "path": "Assets/FMA/tinified/Fullmetal Alchemist X Wanderer above the Sea of Fog X 640x360.webp",
+        "path": "assets/images/crossovers/fma-fma-wanderer-1920x1080-640.webp",
         "width": 640,
         "height": 360,
         "bytes": 109208
       },
       {
-        "path": "Assets/FMA/tinified/fma-fma-wanderer-1920x1080-1280.webp",
+        "path": "assets/images/crossovers/fma-fma-wanderer-1920x1080-1280.webp",
         "width": 1280,
         "height": 720,
         "bytes": 364566
       },
       {
-        "path": "Assets/FMA/tinified/Fullmetal Alchemist X Wanderer above the Sea of Fog X 1080p.webp",
+        "path": "files/fma/fullmetal-alchemist-wanderer-above-the-sea-of-fog-1080p.webp",
         "width": 1920,
         "height": 1080,
         "bytes": 681226
       },
       {
-        "path": "Assets/FMA/tinified/Fullmetal Alchemist X Wanderer above the Sea of Fog X 2160p.webp",
+        "path": "files/fma/fullmetal-alchemist-wanderer-above-the-sea-of-fog-2160p.webp",
         "width": 3840,
         "height": 2160,
         "bytes": 1726410
@@ -346,25 +346,25 @@
     "quality": 95,
     "outputs": [
       {
-        "path": "Assets/One Piece/tinified/One Piece X The Great Wave off Kanagawa X 640x360.webp",
+        "path": "assets/images/crossovers/one-piece-one-piece-great-wave-1920x1080-640.webp",
         "width": 640,
         "height": 360,
         "bytes": 155746
       },
       {
-        "path": "Assets/One Piece/tinified/one-piece-one-piece-great-wave-1920x1080-1280.webp",
+        "path": "assets/images/crossovers/one-piece-one-piece-great-wave-1920x1080-1280.webp",
         "width": 1280,
         "height": 720,
         "bytes": 555712
       },
       {
-        "path": "Assets/One Piece/tinified/One Piece X The Great Wave off Kanagawa X 1080p.webp",
+        "path": "files/one-piece/one-piece-the-great-wave-off-kanagawa-1080p.webp",
         "width": 1920,
         "height": 1080,
         "bytes": 1074128
       },
       {
-        "path": "Assets/One Piece/tinified/One Piece X The Great Wave off Kanagawa X 2160p.webp",
+        "path": "files/one-piece/one-piece-the-great-wave-off-kanagawa-2160p.webp",
         "width": 3840,
         "height": 2160,
         "bytes": 2236110
@@ -377,25 +377,25 @@
     "quality": 95,
     "outputs": [
       {
-        "path": "Assets/Miyazaki/tinified/Miyazaki Three Worlds X Metamorphosis II X 640x360.webp",
+        "path": "assets/images/crossovers/miyazaki-three-worlds-metamorphosis-ii-640.webp",
         "width": 640,
         "height": 360,
         "bytes": 121590
       },
       {
-        "path": "Assets/Miyazaki/tinified/miyazaki-three-worlds-metamorphosis-ii-1280.webp",
+        "path": "assets/images/crossovers/miyazaki-three-worlds-metamorphosis-ii-1280.webp",
         "width": 1280,
         "height": 720,
         "bytes": 463266
       },
       {
-        "path": "Assets/Miyazaki/tinified/Miyazaki Three Worlds X Metamorphosis II X 1080p.webp",
+        "path": "files/miyazaki/miyazaki-three-worlds-metamorphosis-ii-1080p.webp",
         "width": 1920,
         "height": 1080,
         "bytes": 923872
       },
       {
-        "path": "Assets/Miyazaki/tinified/Miyazaki Three Worlds X Metamorphosis II X 2160p.webp",
+        "path": "files/miyazaki/miyazaki-three-worlds-metamorphosis-ii-2160p.webp",
         "width": 3840,
         "height": 2160,
         "bytes": 2172376
@@ -408,25 +408,25 @@
     "quality": 95,
     "outputs": [
       {
-        "path": "Assets/Miyazaki/tinified/Miyazaki Seven Worlds X Metamorphosis II X 640x360.webp",
+        "path": "assets/images/crossovers/miyazaki-seven-worlds-metamorphosis-ii-640.webp",
         "width": 640,
         "height": 360,
         "bytes": 166882
       },
       {
-        "path": "Assets/Miyazaki/tinified/miyazaki-seven-worlds-metamorphosis-ii-1280.webp",
+        "path": "assets/images/crossovers/miyazaki-seven-worlds-metamorphosis-ii-1280.webp",
         "width": 1280,
         "height": 720,
         "bytes": 630372
       },
       {
-        "path": "Assets/Miyazaki/tinified/Miyazaki Seven Worlds X Metamorphosis II X 1080p.webp",
+        "path": "files/miyazaki/miyazaki-seven-worlds-metamorphosis-ii-1080p.webp",
         "width": 1920,
         "height": 1080,
         "bytes": 1251716
       },
       {
-        "path": "Assets/Miyazaki/tinified/Miyazaki Seven Worlds X Metamorphosis II X 2160p.webp",
+        "path": "files/miyazaki/miyazaki-seven-worlds-metamorphosis-ii-2160p.webp",
         "width": 3840,
         "height": 2160,
         "bytes": 2998906
@@ -439,25 +439,25 @@
     "quality": 95,
     "outputs": [
       {
-        "path": "Assets/Claymore/tinified/Claymore X La Libert\u00e9 guidant le peuple X 640x360.webp",
+        "path": "assets/images/crossovers/claymore-la-liberte-guidant-le-peuple-640.webp",
         "width": 640,
         "height": 360,
         "bytes": 70628
       },
       {
-        "path": "Assets/Claymore/tinified/claymore-la-liberte-guidant-le-peuple-1280.webp",
+        "path": "assets/images/crossovers/claymore-la-liberte-guidant-le-peuple-1280.webp",
         "width": 1280,
         "height": 720,
         "bytes": 233858
       },
       {
-        "path": "Assets/Claymore/tinified/Claymore X La Libert\u00e9 guidant le peuple X 1080p.webp",
+        "path": "files/claymore/claymore-la-liberte-guidant-le-peuple-1080p.webp",
         "width": 1920,
         "height": 1080,
         "bytes": 376290
       },
       {
-        "path": "Assets/Claymore/tinified/Claymore X La Libert\u00e9 guidant le peuple X 2160p.webp",
+        "path": "files/claymore/claymore-la-liberte-guidant-le-peuple-2160p.webp",
         "width": 3840,
         "height": 2160,
         "bytes": 906962
@@ -470,25 +470,25 @@
     "quality": 95,
     "outputs": [
       {
-        "path": "Assets/Naruto/tinified/Naruto X Wind God and Thunder God X 640x360.webp",
+        "path": "assets/images/crossovers/naruto-wind-god-and-thunder-god-640.webp",
         "width": 640,
         "height": 360,
         "bytes": 107616
       },
       {
-        "path": "Assets/Naruto/tinified/naruto-wind-god-and-thunder-god-1280.webp",
+        "path": "assets/images/crossovers/naruto-wind-god-and-thunder-god-1280.webp",
         "width": 1280,
         "height": 720,
         "bytes": 387178
       },
       {
-        "path": "Assets/Naruto/tinified/Naruto X Wind God and Thunder God X 1080p.webp",
+        "path": "files/naruto/naruto-wind-god-and-thunder-god-1080p.webp",
         "width": 1920,
         "height": 1080,
         "bytes": 713184
       },
       {
-        "path": "Assets/Naruto/tinified/Naruto X Wind God and Thunder God X 2160p.webp",
+        "path": "files/naruto/naruto-wind-god-and-thunder-god-2160p.webp",
         "width": 3840,
         "height": 2160,
         "bytes": 1577168
@@ -501,25 +501,25 @@
     "quality": 95,
     "outputs": [
       {
-        "path": "Assets/Naruto/tinified/Naruto X Wheatfield with Crows X 640x360.webp",
+        "path": "assets/images/crossovers/naruto-wheatfield-with-crows-640.webp",
         "width": 640,
         "height": 360,
         "bytes": 126764
       },
       {
-        "path": "Assets/Naruto/tinified/naruto-wheatfield-with-crows-1280.webp",
+        "path": "assets/images/crossovers/naruto-wheatfield-with-crows-1280.webp",
         "width": 1280,
         "height": 720,
         "bytes": 460074
       },
       {
-        "path": "Assets/Naruto/tinified/Naruto X Wheatfield with Crows X 1080p.webp",
+        "path": "files/naruto/naruto-wheatfield-with-crows-1080p.webp",
         "width": 1920,
         "height": 1080,
         "bytes": 858634
       },
       {
-        "path": "Assets/Naruto/tinified/Naruto X Wheatfield with Crows X 2160p.webp",
+        "path": "files/naruto/naruto-wheatfield-with-crows-2160p.webp",
         "width": 3840,
         "height": 2160,
         "bytes": 1988166

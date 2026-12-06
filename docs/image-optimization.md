@@ -2,7 +2,7 @@
 
 ## Random featured preview
 
-`scripts/featured.js` runs in the document head, starts the catalogue request,
+`public/assets/js/catalogue.js` runs in the document head, starts the catalogue request,
 and selects one entry for each page load. Web Crypto with rejection sampling
 avoids modulo bias; browsers without Web Crypto use `Math.random()` as a
 best-effort fallback. Repeated selections are allowed. Gallery filters and
@@ -25,16 +25,18 @@ PNG download URLs and filenames remain unchanged. Friendly saved filenames
 can be supplied with the anchor's `download` attribute without duplicating
 files; public URL aliases need hosting support and do not improve preview LCP.
 
-Run `node --test scripts/featured.test.cjs` for selection boundary, preload
-consistency, fallback and retry checks.
+Run `npm test` for selection boundary, preload consistency, fallback and retry
+checks (`scripts/tests/catalogue.test.cjs`).
 
 ## Image assets
 
-All production `<img>` sources and responsive candidates are WebP. Downloads and historical mockups are outside this rendering inventory. The 316-byte SVG favicon and inline control SVGs remain vectors; rasterizing these would increase their size and lose scalable edges.
+All production `<img>` sources and responsive candidates are WebP, except the header and footer logo, which still uses the 1536×1024 branding PNG. Downloads are outside this rendering inventory. The 316-byte SVG favicon and the Lucide icon sprite remain vectors; rasterizing these would increase their size and lose scalable edges.
+
+Current AI Crossover previews and downloads are produced by `scripts/prepare_images.py` and recorded in `docs/image-optimization.json` and `docs/png-optimization.json`. The tables below are a historical audit from before the December 2026 move: the `previews/` paths now live under `public/assets/images/crossovers/` and `public/assets/images/originals/`, and the earlier `scripts/web_images.py` tool has been removed.
 
 Generated locally with Pillow/libwebp, method 6: quality 85 for AI Crossovers, 90 for the logo. No Tinify API requests or quota were used. Existing 640px catalogue previews and original-work WebPs remain unchanged. No claims are made about the logo’s prior Tinify processing.
 
-Rebuild derivatives with `python scripts/web_images.py` (requires Pillow with WebP support). Catalogue `webImage` fields provide dimensions, byte sizes and paths. The source PNG downloads remain untouched.
+Rebuilt at the time with `python scripts/web_images.py`. Catalogue `webImage` fields provide dimensions, byte sizes and paths. The source PNG downloads remain untouched.
 
 | AI Crossover | Previous viewer PNG | 320px WebP | 1280px WebP | 1920px WebP |
 |---|---:|---:|---:|---:|

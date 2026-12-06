@@ -35,9 +35,9 @@ Use Animart as the collection name and AI Crossover or AI Crossovers for the gen
 
 ## Evidence on Hand
 
-- `data/wallpapers.json` holds the catalogue, download paths, and original-work metadata.
-- `data/prompts.json` holds the archived prompts keyed by catalogue ID.
-- `Assets/` and `previews/` contain the wallpaper files and web previews.
+- `public/data/wallpapers.json` holds the catalogue, download paths, and original-work metadata.
+- `public/data/prompts.json` holds the archived prompts keyed by catalogue ID.
+- `public/files/` and `public/assets/images/` contain the wallpaper downloads and web previews.
 - `docs/source-links.md` records original-work source verification exceptions.
 
 ## Product Principles
